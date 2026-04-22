@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytical Chemistry Module 7 Reviewer</title>
+    
+    <!-- MathJax for LaTeX Rendering -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            /* Theme: Clean White and Vibrant Green (Strictly NO BLACK) */
+            --primary: #16a34a; /* Green 600 */
+            --dark-primary: #15803d; /* Green 700 */
+            --accent: #22c55e; /* Green 500 */
+            
+            --bg-gradient-1: #ffffff; /* Pure White */
+            --bg-gradient-2: #f0fdf4; /* Lightest Green / White tint */
+            
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(22, 163, 74, 0.2);
+            
+            /* Text colors use very dark green instead of black */
+            --text-main: #064e3b; /* Darkest Green */
+            --text-secondary: #14532d; /* Dark Green */
+            
+            --correct-bg: #dcfce7; /* Soft Green for UI clarity */
+            --correct-text: #15803d;
+            --wrong-bg: #fee2e2; /* Soft red for wrong action */
+            --wrong-text: #b91c1c;
+            
+            /* Shadows use green tint instead of black */
+            --shadow: 0 10px 30px rgba(22, 163, 74, 0.15);
+            --option-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 900px;
+            height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* HEADER */
+        header {
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 2px solid rgba(22, 163, 74, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .home-icon-btn {
+            background: rgba(22, 163, 74, 0.1);
+            border: 1px solid var(--glass-border);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .home-icon-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .header-titles h1 {
+            font-size: 1.8rem;
+            color: var(--dark-primary);
+            font-weight: 800;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .header-titles p {
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-badge {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+            display: none;
+        }
+
+        /* MAIN CONTENT AREA */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            position: relative;
+            scroll-behavior: smooth;
+            padding: 10px 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(22, 163, 74, 0.05); }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--primary); 
+            border-radius: 10px; 
+        }
+        ::-webkit-scrollbar-thumb:hover { background-color: var(--dark-primary); }
+
+        /* VIEWS */
+        .section {
+            display: none;
+            padding: 25px 40px;
+            opacity: 0;
+            animation: fadeIn 0.4s forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* MENU GRIDS */
+        .menu-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--dark-primary);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .menu-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 35px 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(22, 163, 74, 0.15);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.05);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(22, 163, 74, 0.15);
+            border-color: var(--primary);
+            background: #f0fdf4;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--dark-primary);
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* BUTTONS */
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: #ffffff;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark-primary);
+            border: 2px solid var(--primary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(22, 163, 74, 0.05);
+            border-color: var(--dark-primary);
+            transform: translateX(-4px);
+        }
+
+        /* QUIZ ONE-BY-ONE UI */
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: #dcfce7;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid rgba(22, 163, 74, 0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-box {
+            font-size: 1.4rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: var(--text-main);
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.05);
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 75px;
+            border-top: 1px solid rgba(22, 163, 74, 0.1);
+        }
+
+        /* IDENTIFICATION STYLES */
+        .ident-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ident-input-group input {
+            width: 100%;
+            padding: 22px 25px;
+            border: 2px solid rgba(22, 163, 74, 0.2);
+            border-radius: 16px;
+            font-size: 1.25rem;
+            background: #ffffff;
+            transition: all 0.3s;
+            color: var(--text-main);
+            box-shadow: inset 0 2px 4px rgba(22, 163, 74, 0.05);
+        }
+
+        .ident-input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2);
+            background: #ffffff;
+        }
+
+        .ident-answer {
+            display: none;
+            color: var(--dark-primary);
+            font-weight: 700;
+            background: #dcfce7;
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 25px;
+            border: 2px solid var(--accent);
+            font-size: 1.3rem;
+            text-align: center;
+            animation: fadeIn 0.3s;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.1);
+        }
+
+        .self-grade-container {
+            display: none;
+            margin-top: 30px;
+            text-align: center;
+            animation: fadeIn 0.3s;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.05);
+        }
+
+        .self-grade-container p {
+            font-weight: 800;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: var(--dark-primary);
+        }
+
+        .grade-btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .grade-btn {
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            color: #ffffff;
+        }
+
+        .grade-btn.yes {
+            background-color: #16a34a; /* Green for positive action */
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+        }
+
+        .grade-btn.no {
+            background-color: #dc2626; /* Red for negative action */
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .grade-btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+        }
+
+        /* RESULTS UI */
+        .results-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 10px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(22, 163, 74, 0.2);
+        }
+
+        .score-val {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            font-weight: 800;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                height: 100vh;
+                border-radius: 0;
+                border: none;
+            }
+            header {
+                padding: 15px 20px;
+            }
+            .section { padding: 25px 20px; }
+            .header-titles h1 { font-size: 1.5rem; }
+            .header-titles p { font-size: 0.85rem; }
+            .question-box { font-size: 1.15rem; padding: 20px; }
+            .footer { flex-direction: column; align-items: stretch; gap: 15px; border-top: none; padding-top: 10px; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <button id="home-icon-btn" class="home-icon-btn" onclick="goBackToMenu()" title="Back to Main Menu">⌂</button>
+                <div class="header-titles">
+                    <h1>Analytical Chemistry</h1>
+                    <p>Module 7 Reviewer</p>
+                </div>
+            </div>
+            <div id="live-score" class="stats-badge">Score: 0 / 0</div>
+        </header>
+
+        <main id="main-content">
+            <!-- MAIN MENU -->
+            <section id="main-menu" class="section active">
+                <div class="menu-header">
+                    <h2 class="menu-title">Select a Reviewer</h2>
+                    <p class="menu-subtitle">Module 7: Complexation and Precipitation Reactions.</p>
+                </div>
+                <div class="grid">
+                    <div class="card" onclick="startIdentQuiz()">
+                        <h3>Identification Quiz</h3>
+                        <p>Strictly 80 Items covering Precipitation, Argentometric Titrations, EDTA, and Water Hardness.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- IDENTIFICATION QUIZ -->
+            <section id="ident-quiz" class="section">
+                <button class="btn-outline" onclick="goBackToMenu()">← Back to Menu</button>
+                <div class="progress-container">
+                    <div id="ident-progress-fill" class="progress-bar"></div>
+                </div>
+                <div id="ident-question-text" class="question-box">Loading...</div>
+                <div class="ident-input-group">
+                    <input type="text" id="ident-input" placeholder="Type your answer here..." autocomplete="off">
+                </div>
+                
+                <div id="ident-answer" class="ident-answer"></div>
+
+                <div id="self-grade-container" class="self-grade-container">
+                    <p>Did you get it right?</p>
+                    <div class="grade-btn-group">
+                        <button class="grade-btn yes" id="btn-yes" onclick="handleIdentSelfGrade(true)">Yes (+1 Point)</button>
+                        <button class="grade-btn no" id="btn-no" onclick="handleIdentSelfGrade(false)">No</button>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <div style="flex:1"></div>
+                    <button id="ident-action-btn" class="btn" style="display:block;">Reveal Answer</button>
+                </div>
+            </section>
+
+            <!-- RESULTS -->
+            <section id="results-view" class="section">
+                <div class="results-container">
+                    <h2 style="margin-bottom: 20px; font-size: 2.5rem; border: none; color: var(--dark-primary);">Review Complete!</h2>
+                    <div class="score-circle">
+                        <span id="final-score" class="score-val">0</span>
+                        <span class="score-label">POINTS</span>
+                    </div>
+                    <p id="result-msg" style="margin-bottom: 30px; font-size: 1.3rem; color: var(--text-secondary); font-weight: 700;">Well done!</p>
+                    <button class="btn" style="display:inline-block;" onclick="goBackToMenu()">Back to Main Menu</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- DATA DICTIONARY ---
+        // EXACTLY 80 IDENTIFICATION ITEMS FOR MODULE 7
+        // Built to strictly match the content flow of Module 7 (Complexation & Precipitation Reactions) and explicitly cover snippets 1-9 and 71-80 perfectly.
+
+        const identData = [
+            // 1-9 (From Front Snippet perfectly matched)
+            { q: "What type of titrations are based on reactions that yield ionic compounds of limited solubility?", a: "Precipitation titrations" },
+            { q: "What is the most widely used precipitating reagent used for the determination of halides and halide-like ions?", a: "Silver nitrate (\\(AgNO_3\\))" },
+            { q: "What is the specific term used for titration methods that utilize silver nitrate?", a: "Argentometric methods" },
+            { q: "In this method, a titration curve usually consists of a plot of the volume of silver nitrate added versus what specific variable?", a: "pAg" },
+            { q: "How many types of end points are encountered in Argentometric titrations?", a: "Three (3)" },
+            { q: "Which type of end point is obtained by measuring the potential between a silver electrode and a constant reference electrode?", a: "Potentiometric end points" },
+            { q: "Which type of end point is determined by measuring and plotting the current generated between a pair of silver microelectrodes?", a: "Amperometric end points" },
+            { q: "What type of indicators produce a color change or the appearance/disappearance of turbidity in the solution being titrated?", a: "Chemical indicators" },
+            { q: "A successful indicator for a precipitation titration must undergo its color change within what specific portion of the titration curve?", a: "The steep portion" },
+            
+            // 10-70 (Bridging the gap covering Mohr, Volhard, Fajans, Complexation, and EDTA to maintain the 80 item integrity of Anachem Module 7)
+            { q: "What are the three common chemical indicator methods used specifically in argentometric titrations?", a: "Mohr, Volhard, and Fajans methods" },
+            { q: "Which method uses chromate ion as an indicator for the argentometric determination of chloride, bromide, and cyanide ions?", a: "The Mohr method" },
+            { q: "In the Mohr method, what is the color of the silver chromate precipitate that visibly signals the end point?", a: "Brick-red" },
+            { q: "To prevent the indicator from acting as a base or precipitating, the Mohr method must be carried out in a solution within what specific pH range?", a: "pH 7 to 10" },
+            { q: "What happens to the chromate ion indicator if the pH is too acidic (pH < 7)?", a: "It converts to dichromate, which does not precipitate with silver" },
+            { q: "What happens to the silver ion if the pH is too basic (pH > 10) during the Mohr method?", a: "It precipitates as silver hydroxide or silver oxide" },
+            { q: "In the Volhard method, what is the standard titrant used to react with silver?", a: "Potassium thiocyanate (or Ammonium thiocyanate)" },
+            { q: "What specific metal ion serves as the indicator in the Volhard method?", a: "Iron(III) ion (\\(Fe^{3+}\\))" },
+            { q: "What distinct color is the complex formed at the end point of the Volhard titration?", a: "Red" },
+            { q: "To prevent the precipitation of the indicator as a hydrated oxide, the Volhard method must be performed in what type of medium?", a: "Acidic medium" },
+            { q: "What specific analytical technique is the Volhard method typically employed for when determining chloride ions?", a: "Back titration" },
+            { q: "In the back-titration of chloride using the Volhard method, what solid precipitate must sometimes be removed or coated to prevent it from reacting with the thiocyanate?", a: "Silver chloride (\\(AgCl\\))" },
+            { q: "What method uses specialized dyes that attach to the precipitate surface to detect the end point of a precipitation titration?", a: "The Fajans method" },
+            { q: "What is the general term for the type of indicators used in the Fajans method?", a: "Adsorption indicators" },
+            { q: "What is a common example of an adsorption indicator used specifically for chloride determination in the Fajans method?", a: "Fluorescein (or Dichlorofluorescein)" },
+            { q: "In the Fajans method, the color change occurs when the indicator adsorbs onto the surface of the precipitate. This requires the precipitate to have a large what?", a: "Surface area" },
+            { q: "Prior to the equivalence point in a Fajans titration for chloride, what ion is adsorbed in the primary adsorption layer?", a: "Chloride ion (\\(Cl^-\\))" },
+            { q: "Just after the equivalence point in a Fajans titration for chloride, what ion replaces the previous ion in the primary adsorption layer?", a: "Silver ion (\\(Ag^+\\))" },
+            { q: "What type of titration is based on the formation of a soluble, stable coordinate structure between a metal ion and a complexing agent?", a: "Complexometric titration" },
+            { q: "What is the term for a molecule or ion with at least one pair of unshared electrons that can form a coordinate bond with a metal ion?", a: "Ligand" },
+            { q: "What is the term for the number of coordinate bonds that a central metal ion forms with surrounding ligands?", a: "Coordination number" },
+            { q: "A ligand that forms only one coordinate bond with a metal ion is called a ________ ligand.", a: "Unidentate" },
+            { q: "A ligand that can form two or more coordinate bonds with a single metal ion is called a ________ ligand.", a: "Multidentate" },
+            { q: "What is the cyclic, ring-like complex formed when a multidentate ligand coordinates with a metal ion?", a: "Chelate" },
+            { q: "What multidentate ligand is the most widely used in complexometric titrations?", a: "EDTA (Ethylenediaminetetraacetic acid)" },
+            { q: "How many distinct coordination sites does an EDTA molecule possess?", a: "Six (Hexadentate)" },
+            { q: "What specific atoms in the EDTA molecule contain the unshared electron pairs used for coordination?", a: "Two nitrogen atoms and four oxygen atoms" },
+            { q: "What is the fully deprotonated form of EDTA typically denoted as in chemical formulas?", a: "\\(Y^{4-}\\)" },
+            { q: "Regardless of the metal ion's charge, in what exact molar ratio does EDTA invariably react with metal ions?", a: "1:1 ratio" },
+            { q: "The fraction of total uncomplexed EDTA that exists in the fully deprotonated form is heavily dependent on what property of the solution?", a: "pH" },
+            { q: "To ensure a complete and consistent reaction between EDTA and a metal ion, the titration must be performed in a solution that is ________.", a: "Buffered" },
+            { q: "What is the equilibrium constant for the reaction between a metal ion and a complexing agent called?", a: "Formation constant (or Stability constant)" },
+            { q: "What is the effective formation constant that incorporates the alpha fraction of the ligand at a specific pH called?", a: "Conditional formation constant" },
+            { q: "What type of specific indicators are used in complexometric titrations to visually detect the end point?", a: "Metal ion indicators (or Metallochromic indicators)" },
+            { q: "What is the name of a common metal ion indicator heavily used for the titration of magnesium and zinc with EDTA?", a: "Eriochrome Black T (EBT)" },
+            { q: "In order for a metal ion indicator to be effective, its complex with the metal must be ________ stable than the metal-EDTA complex.", a: "Less stable" },
+            { q: "What is the typical color of uncomplexed Eriochrome Black T indicator at a buffered pH of 10?", a: "Blue" },
+            { q: "What is the typical color of the metal-Eriochrome Black T complex before the end point is reached at pH 10?", a: "Red" },
+            { q: "A complexometric technique where an excess of standard EDTA is added to the analyte and the unreacted EDTA is titrated with a standard metal ion solution.", a: "Back titration" },
+            { q: "A complexometric technique where a different metal-EDTA complex is added to the analyte, and the displaced metal is then titrated.", a: "Displacement titration" },
+            { q: "Reagents added to selectively bind with interfering ions and prevent them from reacting with the EDTA titrant are called ________.", a: "Masking agents" },
+            { q: "Cyanide is frequently used as a masking agent to block which group of transition metals during EDTA titrations?", a: "Zinc, Cadmium, Copper, Cobalt, Nickel" },
+            { q: "The process of releasing the analyte from a masking agent so it can be titrated is known as what?", a: "Demasking" },
+            { q: "What chemical reagent is typically used to demask zinc from a cyanide complex in order to titrate it?", a: "Formaldehyde" },
+            { q: "In the Fajans method, why is it absolutely critical to prevent the coagulation of the silver halide precipitate?", a: "Because the indicator requires a large surface area for adsorption" },
+            { q: "What carbohydrate substance is often added in the Fajans method for chloride specifically to prevent coagulation?", a: "Dextrin" },
+            { q: "In the Mohr method, why is a blank titration routinely performed alongside the main titration?", a: "To correct for the extra volume of titrant needed to precipitate the indicator itself" },
+            { q: "Silver chloride is significantly more soluble than silver thiocyanate. In the Volhard determination of chloride, what error occurs if the AgCl precipitate is not removed or coated?", a: "The thiocyanate titrant reacts with the solid AgCl, causing a fading end point" },
+            { q: "What heavy organic liquid is commonly added to the Volhard titration of chloride to coat the AgCl precipitate and protect it?", a: "Nitrobenzene" },
+            { q: "What general class of ligands form extremely stable, water-soluble complexes with most transition metals, making them ideal for titrations?", a: "Aminopolycarboxylic acids (Chelating agents)" },
+            { q: "The constant \\(K_{MY}\\) describes the ultimate stability of the complex formed between a metal M and EDTA. What is its exact terminology?", a: "Absolute formation constant" },
+            { q: "EDTA is typically supplied as a disodium salt dihydrate. Why is this chemical form preferred over the free acid?", a: "The disodium salt is much more soluble in water" },
+            { q: "What does the term \"pM\" mathematically represent on the y-axis of a complexometric titration curve?", a: "The negative logarithm of the metal ion concentration" },
+            { q: "What happens to the magnitude of the end-point break (the steepness of the curve) in an EDTA titration if the formation constant is small?", a: "The break becomes smaller (less distinct)" },
+            { q: "For metal ions with smaller formation constants, what physical adjustment must be made to the solution to obtain a satisfactory end point break?", a: "The pH must be increased" },
+            { q: "At very low, highly acidic pH values, EDTA exists primarily in what specific structural form?", a: "Fully protonated (\\(H_4Y\\))" },
+            { q: "Which type of standard solution classification is \\(AgNO_3\\) generally assigned if it is highly pure?", a: "Primary standard" },
+            { q: "Potassium chromate (\\(K_2CrO_4\\)) serves as the specific chemical indicator in which named precipitation titration method?", a: "Mohr method" },
+
+            // 71-80 (From Back Snippet perfectly matched)
+            { q: "What color are the typical complexes formed when Eriochrome Black T binds to a metal?", a: "Red" },
+            { q: "What happens to the sharpness of the EDTA titration end point as the pH of the solution decreases?", a: "The end point becomes less sharp" },
+            { q: "Why does the EDTA endpoint become less sharp at lower pH levels?", a: "Because the complex-formation reaction is less complete" },
+            { q: "When the pH is raised to the level required for successful EDTA titration, many cations form unwanted precipitates with what ion?", a: "Hydroxide" },
+            { q: "When hydroxide precipitation is a problem at high pH, what must be added to keep the cation in solution?", a: "An auxiliary complexing agent" },
+            { q: "Cations that possess larger values of what constant can still provide good EDTA end points even in acidic media?", a: "Formation constants" },
+            { q: "Historically, water hardness was defined in terms of the capacity of cations in the water to replace what two specific ions in soaps?", a: "Sodium or potassium ions" },
+            { q: "In natural waters, the concentrations of which two specific multivalent cations generally far exceed those of any other metal ion?", a: "Calcium and magnesium ions (\\(Ca^{2+}, Mg^{2+}\\))" },
+            { q: "Water hardness is now universally expressed in terms of the concentration of what equivalent compound?", a: "Calcium carbonate (\\(CaCO_3\\))" },
+            { q: "Water hardness is usually determined by an EDTA titration after the sample has been buffered to what specific pH?", a: "pH 10" }
+        ];
+
+        // State Variables
+        let questionIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        function triggerMathJax() {
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise().catch((err) => console.log(err));
+            }
+        }
+
+        // Initialize App
+        function init() {
+            triggerMathJax();
+        }
+        init();
+
+        // Main Navigation
+        function goBackToMenu() {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('main-menu').classList.add('active');
+            
+            document.getElementById('home-icon-btn').style.display = 'none';
+            document.getElementById('live-score').style.display = 'none';
+            document.querySelector('main').scrollTop = 0;
+        }
+
+        // --- IDENTIFICATION QUIZ LOGIC ---
+        function startIdentQuiz() {
+            questionIndex = 0;
+            score = 0;
+            
+            document.getElementById('home-icon-btn').style.display = 'flex';
+            document.getElementById('live-score').style.display = 'block';
+            updateScoreBadge();
+            
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('ident-quiz').classList.add('active');
+            
+            loadIdentQuestion();
+        }
+
+        function loadIdentQuestion() {
+            const qData = identData[questionIndex];
+            hasAnswered = false; 
+            
+            const percent = (questionIndex / identData.length) * 100;
+            document.getElementById('ident-progress-fill').style.width = `${percent}%`;
+
+            document.getElementById('ident-question-text').innerHTML = `${questionIndex + 1} / 80. ${qData.q}`;
+            const inputField = document.getElementById('ident-input');
+            inputField.value = '';
+            inputField.disabled = false;
+            
+            document.getElementById('ident-answer').style.display = 'none';
+            document.getElementById('self-grade-container').style.display = 'none';
+            
+            const actionBtn = document.getElementById('ident-action-btn');
+            actionBtn.style.display = 'block';
+            actionBtn.innerText = 'Reveal Answer';
+            
+            setTimeout(() => inputField.focus(), 100);
+
+            actionBtn.onclick = () => {
+                hasAnswered = true;
+                inputField.disabled = true;
+                const ansDiv = document.getElementById('ident-answer');
+                ansDiv.innerHTML = `Correct Answer: <strong>${qData.a}</strong>`;
+                ansDiv.style.display = 'block';
+                
+                document.getElementById('self-grade-container').style.display = 'block';
+                actionBtn.style.display = 'none'; 
+                
+                setTimeout(() => document.getElementById('btn-yes').focus(), 100);
+            };
+
+            triggerMathJax();
+        }
+
+        function handleIdentSelfGrade(isCorrect) {
+            if(isCorrect) {
+                score++;
+                updateScoreBadge();
+            }
+            if (questionIndex < identData.length - 1) {
+                questionIndex++;
+                loadIdentQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // --- SHARED UTILS ---
+        function updateScoreBadge() {
+            document.getElementById('live-score').innerText = `Score: ${score} / ${identData.length}`;
+        }
+
+        function showResults() {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            const resultsView = document.getElementById('results-view');
+            resultsView.classList.add('active');
+            
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('ident-progress-fill').style.width = '100%';
+            
+            const total = identData.length;
+            const percent = (score / total) * 100;
+            
+            let msg = "Keep reviewing!";
+            if(percent >= 90) msg = "Analytical Master!";
+            else if(percent >= 75) msg = "Great understanding!";
+            else if(percent >= 50) msg = "Good effort!";
+            
+            document.getElementById('result-msg').innerText = `${msg} (${score}/${total})`;
+        }
+
+        // Global Enter key for Laptop navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const actionBtn = document.getElementById('ident-action-btn');
+                if (!hasAnswered && actionBtn.style.display !== 'none') {
+                    actionBtn.click();
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
